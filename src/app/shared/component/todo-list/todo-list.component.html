@@ -1,0 +1,32 @@
+
+
+<div class="card mt-5">
+    <div class="card-body">
+        <ul class="list-group " *ngIf="this.gettodo.length > 0 ; else Notodo">
+            <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of gettodo; trackbyId:trackby">
+            <strong> {{todo.todoItem}} </strong>
+
+           <div>
+             <button
+             (click)="onedit(todo)"
+             mat-mini-fab color="primary" class="mr-3">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+ <button 
+ (click)="onremove(todo.todoId)"
+ mat-mini-fab color="warn" >
+          <mat-icon>delete</mat-icon>
+        </button>
+           </div>
+
+            </li>
+        </ul>
+    </div>
+</div>
+
+<ng-template #Notodo>
+<p class="alert alert-info"> 
+    No todo Available!!!
+</p>
+</ng-template>

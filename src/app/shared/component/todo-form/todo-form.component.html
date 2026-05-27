@@ -1,0 +1,26 @@
+
+
+<div class="card mt-5">
+    <div class="card-body">
+        <form #todoform="ngForm" (ngSubmit)="onaddtodo()">
+            <div class="form-group">
+                <label for="todoItem">TodoItem</label>
+                <input
+                ngModel
+                required
+                name="todoItem"
+                type="text" class="form-control">
+            </div>
+            <div>
+                <button
+                *ngIf="!isineditmode"
+                mat-raised-button color="primary" class="w-100">Add Todo</button>
+                <button
+                (click)="onupdate()"
+                 *ngIf="isineditmode"
+                mat-raised-button color="warn" class="w-100">Update Todo</button>
+
+            </div>
+        </form>
+    </div>
+</div>
